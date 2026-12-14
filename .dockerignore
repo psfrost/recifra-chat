@@ -1,0 +1,9 @@
+*
+!backend/
+!backend/app.py
+!backend/analysis.py
+!backend/requirements.txt
+!frontend/
+!frontend/**
+!env/
+!env/Dockerfile

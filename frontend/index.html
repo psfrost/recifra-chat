@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf3f3">
+    <title>Рецифра / Аналитика чатов</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+<header class="masthead">
+    <div class="shell masthead-inner">
+        <a class="brand" href="/">Рецифра<span>/</span></a>
+        <span class="product">Аналитика чатов Telegram</span>
+        <button id="replace" class="quiet" type="button" hidden>Загрузить другой файл</button>
+    </div>
+</header>
+<main class="shell">
+    <section id="welcome" class="welcome">
+        <div>
+            <h1>История чата<br>в цифрах</h1>
+            <p>Посмотрите, когда чат был активнее всего, кто участвовал в обсуждениях и какие сообщения собрали больше
+                всего реакций.</p>
+        </div>
+        <div id="drop" class="drop">
+            <div class="file-mark" aria-hidden="true">{ }</div>
+            <h2>Загрузите историю чата</h2>
+            <p>Перетащите сюда JSON из Telegram Desktop или выберите его на компьютере.</p>
+            <button id="choose" type="button" class="primary">Выбрать JSON</button>
+            <small>До 64 МиБ на запрос</small>
+        </div>
+    </section>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <p id="status" role="status" aria-live="polite" hidden></p>
+    <article id="report" hidden>
+        <header class="report-heading">
+            <div><h1 id="chat"></h1>
+                <p id="period"></p></div>
+            <nav aria-label="Разделы отчёта">
+                <a href="#activity">Активность</a><a href="#people">Участники</a>
+                <a href="#replies">Ответы</a><a href="#reactions">Реакции</a>
+                <a href="#details">Дополнительные метрики</a>
+            </nav>
+        </header>
+        <form id="filters" class="filters">
+            <label>С <input name="start" type="date"></label>
+            <label>По <input name="end" type="date"></label>
+            <details class="authors">
+                <summary id="author-summary">Все участники</summary>
+                <div id="author-options"></div>
+            </details>
+            <button type="submit" class="primary">Применить</button>
+            <button id="clear-filters" type="button" class="quiet">Сбросить</button>
+        </form>
+        <div id="overview" class="metrics"></div>
+        <section id="activity"></section>
+        <section id="heat"></section>
+        <section id="people"></section>
+        <section id="replies"></section>
+        <section id="reactions"></section>
+        <section id="details"></section>
+        <section id="compare">
+            <h2>Сравнение периодов</h2>
+            <p>Сравните текущую выборку с другим периодом для тех же участников.</p>
+            <form id="comparison" class="filters">
+                <label>С <input name="start" type="date" required></label>
+                <label>По <input name="end" type="date" required></label>
+                <button type="submit" class="primary">Сравнить</button>
+            </form>
+            <div id="comparison-result" aria-live="polite"></div>
+        </section>
+    </article>
+    <dialog id="messages">
+        <header>
+            <div><h2 id="message-title"></h2>
+                <p id="message-count"></p></div>
+            <form method="dialog">
+                <button class="quiet">Закрыть</button>
+            </form>
+        </header>
+        <div id="selection-summary"></div>
+        <ol id="message-list"></ol>
+        <button id="more" class="quiet" type="button">Показать ещё</button>
+    </dialog>
+</main>
+</body>
+</html>

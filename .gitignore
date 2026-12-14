@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project Docker configuration
+!/env/
+/env/*
+!/env/compose.yaml
+!/env/Dockerfile

@@ -1,0 +1,9 @@
+name: recifra-chat
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: env/Dockerfile
+    ports:
+      - "127.0.0.1:80:8000"
